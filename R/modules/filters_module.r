@@ -17,7 +17,7 @@ filters_ui <- function(id, choices = NULL, selected = NULL, exchange_groups = li
     class = "dashboard-card section-card filter-card",
     full_screen = FALSE,
     style = "height: 100%;",
-    shiny::h4("Explorar"),
+    shiny::h4("Explorar mercado"),
     shiny::tags$script(
       shiny::HTML(
         sprintf(
@@ -39,29 +39,29 @@ filters_ui <- function(id, choices = NULL, selected = NULL, exchange_groups = li
         )
       )
     ),
-    p("Explora una biblioteca curada por mercado y amplia la busqueda con resultados remotos de Yahoo Finance."),
+    p("Combina una biblioteca curada por bolsa con busqueda remota para encontrar activos con mas rapidez."),
     shiny::div(
       class = "filter-signal-row",
       shiny::div(
         class = "filter-signal",
-        shiny::span(class = "filter-signal-label", "Biblioteca base"),
+        shiny::span(class = "filter-signal-label", "Biblioteca"),
         shiny::strong(class = "filter-signal-value", paste(local_catalog_count, "tickers"))
       ),
       shiny::div(
         class = "filter-signal",
-        shiny::span(class = "filter-signal-label", "Mercados visibles"),
+        shiny::span(class = "filter-signal-label", "Mercados"),
         shiny::strong(class = "filter-signal-value", length(exchange_names))
       ),
       shiny::div(
         class = "filter-signal",
-        shiny::span(class = "filter-signal-label", "Modo"),
+        shiny::span(class = "filter-signal-label", "Cobertura"),
         shiny::strong(class = "filter-signal-value", "Busqueda remota")
       )
     ),
     textInput(
       inputId = ns("search_query"),
       label = "Buscar empresa o ticker",
-      placeholder = "Ej. Toyota, Ecopetrol, Cementos Argos, Sony, Allianz"
+      placeholder = "Ej. Toyota, Ecopetrol, Grupo Aval, Allianz"
     ),
     shiny::div(
       class = "exchange-button-group",
@@ -221,14 +221,14 @@ ordered_exchange_names <- function(exchange_names) {
 
 exchange_display_label <- function(exchange_name) {
   labels <- c(
-    NASDAQ = "NASDAQ · USA",
-    NYSE = "NYSE · USA",
-    BVC = "BVC · Colombia",
-    TSE = "TSE · Japon",
-    LSE = "LSE · Reino Unido",
-    TSX = "TSX · Canada",
-    XETRA = "XETRA · Alemania",
-    B3 = "B3 · Brasil"
+    NASDAQ = "NASDAQ - USA",
+    NYSE = "NYSE - USA",
+    BVC = "BVC - Colombia",
+    TSE = "TSE - Japon",
+    LSE = "LSE - Reino Unido",
+    TSX = "TSX - Canada",
+    XETRA = "XETRA - Alemania",
+    B3 = "B3 - Brasil"
   )
 
   labels[[exchange_name]] %||% exchange_name

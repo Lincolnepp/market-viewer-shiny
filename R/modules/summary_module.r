@@ -35,7 +35,7 @@ summary_server <- function(id, summary_data) {
           ),
           shiny::div(
             class = "metric-kicker",
-            paste(row$symbol, "\u2022", row$exchange)
+            paste(row$symbol, "-", row$exchange)
           ),
           shiny::div(
             class = "metric-price-row",

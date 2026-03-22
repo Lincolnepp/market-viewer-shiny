@@ -47,7 +47,7 @@ price_chart_server <- function(id, prices_data) {
             ),
             shiny::div(
               class = "chart-chip-row",
-              shiny::span(class = "chart-chip", "Auto refresh"),
+              shiny::span(class = "chart-chip", "Refresh auto"),
               shiny::span(class = "chart-chip", "Bolsas globales"),
               shiny::span(class = "chart-chip", "Busqueda Yahoo")
             )
@@ -121,7 +121,7 @@ build_single_symbol_header <- function(prices) {
         class = "chart-hero-copy",
         shiny::span(
           class = "chart-kicker",
-          paste(last_row$symbol[[1]], "\u2022", last_row$exchange[[1]])
+          paste(last_row$symbol[[1]], "-", last_row$exchange[[1]])
         ),
         shiny::h3(
           class = "chart-title",
@@ -147,7 +147,7 @@ build_single_symbol_header <- function(prices) {
       class = "chart-chip-row",
       shiny::span(class = "chart-chip chart-chip-accent", "Auto 30s"),
       shiny::span(class = "chart-chip", "Estado 2s"),
-      shiny::span(class = "chart-chip", "Velas suaves"),
+      shiny::span(class = "chart-chip", "Area + volumen"),
       shiny::span(class = "chart-chip", paste(nrow(chart_data), "cierres"))
     )
   )
@@ -206,7 +206,7 @@ build_comparison_header <- function(prices) {
       shiny::span(class = "chart-chip chart-chip-accent", "Base 100"),
       shiny::span(class = "chart-chip", "Zoom"),
       shiny::span(class = "chart-chip", "Hover unificado"),
-      shiny::span(class = "chart-chip", "Overlay final")
+      shiny::span(class = "chart-chip", "Etiquetas finales")
     )
   )
 }
@@ -312,25 +312,29 @@ build_single_symbol_plotly <- function(prices) {
       yaxis = list(
         title = paste("Precio", unique(chart_data$currency)[[1]]),
         showgrid = TRUE,
-        gridcolor = "rgba(196, 208, 223, 0.35)",
-        zeroline = FALSE
+        gridcolor = "rgba(177, 191, 209, 0.14)",
+        zeroline = FALSE,
+        tickfont = list(color = "#93a8c0"),
+        titlefont = list(color = "#c9d8e8")
       ),
       xaxis = list(
         title = "",
         showgrid = TRUE,
-        gridcolor = "rgba(196, 208, 223, 0.25)",
+        gridcolor = "rgba(177, 191, 209, 0.10)",
         rangeslider = list(visible = FALSE),
-        rangeselector = range_selector_buttons()
+        rangeselector = range_selector_buttons(),
+        tickfont = list(color = "#93a8c0")
       ),
       hovermode = "x unified",
-      paper_bgcolor = "rgba(0,0,0,0)",
-      plot_bgcolor = "rgba(0,0,0,0)",
-      legend = list(orientation = "h", y = 1.08, x = 0),
+      paper_bgcolor = "#0f1724",
+      plot_bgcolor = "#0f1724",
+      font = list(color = "#dce7f3"),
+      legend = list(orientation = "h", y = 1.08, x = 0, font = list(color = "#dce7f3")),
       margin = list(l = 60, r = 24, t = 20, b = 20),
       hoverlabel = list(
-        bgcolor = "#ffffff",
-        bordercolor = "#d9e2ec",
-        font = list(color = "#1f2a37")
+        bgcolor = "#182433",
+        bordercolor = "#2a3c53",
+        font = list(color = "#f6fbff")
       )
     )
 
@@ -348,16 +352,20 @@ build_single_symbol_plotly <- function(prices) {
       yaxis = list(
         title = "Volumen",
         showgrid = TRUE,
-        gridcolor = "rgba(196, 208, 223, 0.25)"
+        gridcolor = "rgba(177, 191, 209, 0.10)",
+        tickfont = list(color = "#8ea2b9"),
+        titlefont = list(color = "#c9d8e8")
       ),
       xaxis = list(
         title = "",
         showgrid = TRUE,
-        gridcolor = "rgba(196, 208, 223, 0.15)",
-        rangeslider = list(visible = TRUE)
+        gridcolor = "rgba(177, 191, 209, 0.08)",
+        rangeslider = list(visible = TRUE, bgcolor = "#13202f", bordercolor = "#2c3e52"),
+        tickfont = list(color = "#8ea2b9")
       ),
-      paper_bgcolor = "rgba(0,0,0,0)",
-      plot_bgcolor = "rgba(0,0,0,0)",
+      paper_bgcolor = "#0f1724",
+      plot_bgcolor = "#0f1724",
+      font = list(color = "#dce7f3"),
       margin = list(l = 60, r = 24, t = 10, b = 40)
     )
 
@@ -428,20 +436,24 @@ build_comparison_plotly <- function(prices) {
       xaxis = list(
         title = "",
         showgrid = TRUE,
-        gridcolor = "rgba(196, 208, 223, 0.25)",
+        gridcolor = "rgba(177, 191, 209, 0.12)",
         rangeslider = list(visible = TRUE),
-        rangeselector = range_selector_buttons()
+        rangeselector = range_selector_buttons(),
+        tickfont = list(color = "#93a8c0")
       ),
       yaxis = list(
         title = "Base 100",
         zeroline = FALSE,
         showgrid = TRUE,
-        gridcolor = "rgba(196, 208, 223, 0.25)"
+        gridcolor = "rgba(177, 191, 209, 0.12)",
+        tickfont = list(color = "#93a8c0"),
+        titlefont = list(color = "#c9d8e8")
       ),
       hovermode = "x unified",
-      paper_bgcolor = "rgba(0,0,0,0)",
-      plot_bgcolor = "rgba(0,0,0,0)",
-      legend = list(orientation = "h", y = 1.08, x = 0),
+      paper_bgcolor = "#0f1724",
+      plot_bgcolor = "#0f1724",
+      font = list(color = "#dce7f3"),
+      legend = list(orientation = "h", y = 1.08, x = 0, font = list(color = "#dce7f3")),
       margin = list(l = 60, r = 30, t = 20, b = 40),
       shapes = list(
         list(
@@ -450,7 +462,7 @@ build_comparison_plotly <- function(prices) {
           x1 = max(comparison_data$date),
           y0 = 100,
           y1 = 100,
-          line = list(color = "#ccd7e3", dash = "dash", width = 1)
+          line = list(color = "rgba(204, 215, 227, 0.35)", dash = "dash", width = 1)
         )
       ),
       annotations = lapply(seq_len(nrow(last_points)), function(index) {
@@ -486,8 +498,8 @@ range_selector_buttons <- function() {
     y = 1.13,
     bgcolor = "#f6f8fb",
     activecolor = "#dff9ef",
-    bordercolor = "#d9e2ec",
-    font = list(color = "#425466", size = 11)
+    bordercolor = "#2e4158",
+    font = list(color = "#203246", size = 11)
   )
 }
 
